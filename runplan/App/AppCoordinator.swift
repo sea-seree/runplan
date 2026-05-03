@@ -20,6 +20,8 @@ class AppCoordinator: ObservableObject {
     
     @Published var currentRoute: AppRoute = .onboarding
     
+    let onboardingCoordinator = OnboardingCoordinator()
+    
     init() {
         // TODO: เช็คว่ามี Plan เก็บอยู่ใน SwiftData ไหม
         // ถ้ามี → .main, ถ้าไม่มี → .onboarding
@@ -47,7 +49,7 @@ struct AppCoordinatorView: View {
     var body: some View {
         switch coordinator.currentRoute {
         case .onboarding:
-            Text("Onboarding Screen") // TODO: เปลี่ยนเป็น OnboardingKit
+            OnboardingContainerView(coordinator: coordinator.onboardingCoordinator)
         case.main:
             Text("Main Screen")  // TODO: เปลี่ยนเป็น TrainingKit
         }
